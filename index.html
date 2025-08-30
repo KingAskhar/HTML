@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Juego de HTML Semántico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+      margin: 0;
+      padding: 20px;
+      color: #e0e0e0;
+    }
+
+    main {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #1a1a2e;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    }
+
+    h1 {
+      text-align: center;
+      color: #00fff7;
+      text-shadow: 0 0 8px #00fff7;
+      margin-bottom: 30px;
+    }
+
+    .question {
+      font-size: 1.3em;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+
+    .answers button {
+      display: block;
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 12px;
+      font-size: 1em;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background: #16213e;
+      color: #fff;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+    }
+
+    .answers button:hover {
+      background-color: #00c3ff;
+      color: #000;
+      box-shadow: 0 0 15px #00e0ff;
+      transform: scale(1.02);
+    }
+
+    .feedback {
+      font-weight: bold;
+      margin-top: 15px;
+      font-size: 1.1em;
+      text-align: center;
+    }
+
+    #next-btn {
+      margin: 30px auto 0;
+      padding: 12px 24px;
+      font-size: 1em;
+      background-color: #6f00ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 0 15px #9a00ff;
+      transition: all 0.3s ease;
+    }
+
+    #next-btn:hover {
+      background-color: #a100ff;
+      box-shadow: 0 0 20px #ff00ff;
+      transform: scale(1.05);
+    }
+
+    .final-score {
+      font-size: 1.5em;
+      text-align: center;
+      margin-top: 20px;
+      color: #00ffcc;
+    }
+
+    .level {
+      font-size: 1.3em;
+      text-align: center;
+      color: #ffd700;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 0.9em;
+      color: #888;
+    }
+
+    footer small {
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>🕹️ HTML Semántico - Quiz Gamer</h1>
+    </header>
+
+    <section id="quiz">
+      <div class="question" id="question">Cargando pregunta...</div>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback"></div>
+      <button id="next-btn">Siguiente pregunta</button>
+    </section>
+
+    <div class="final-score" id="final-score"></div>
+    <div class="level" id="level"></div>
+
+    <footer>
+      <small>&copy; 2025 | Desarrollado para guerreros del HTML 🧠⚔️</small>
+    </footer>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        question: "¿Qué etiqueta se usa para definir la navegación principal del sitio?",
+        answers: [
+          { text: "<nav>", correct: true },
+          { text: "<section>", correct: false },
+          { text: "<article>", correct: false },
+          { text: "<div>", correct: false }
+        ]
+      },
+      {
+        question: "¿Qué etiqueta representa el contenido independiente como noticias o entradas de blog?",
+        answers: [
+          { text: "<article>", correct: true },
+          { text: "<header>", correct: false },
+          { text: "<footer>", correct: false },
+          { text: "<main>", correct: false }
+        ]
+      },
+      {
+        question: "¿Qué etiqueta agrupa contenido relacionado dentro de una página?",
+        answers: [
+          { text: "<section>", correct: true },
+          { text: "<aside>", correct: false },
+          { text: "<figure>", correct: false },
+          { text: "<label>", correct: false }
+        ]
+      },
+      {
+        question: "¿Qué etiqueta representa el pie de una página o sección?",
+        answers: [
+          { text: "<footer>", correct: true },
+          { text: "<nav>", correct: false },
+          { text: "<form>", correct: false },
+          { text: "<aside>", correct: false }
+        ]
+      },
+      {
+        question: "¿Qué etiqueta contiene el contenido principal de la página?",
+        answers: [
+          { text: "<main>", correct: true },
+          { text: "<body>", correct: false },
+          { text: "<div>", correct: false },
+          { text: "<section>", correct: false }
+        ]
+      },
+      {
+        question: "¿Qué etiqueta semántica contiene información que no es parte del contenido principal?",
+        answers: [
+          { text: "<aside>", correct: true },
+          { text: "<main>", correct: false },
+          { text: "<hgroup>", correct: false },
+          { text: "<section>", correct: false }
+        ]
+      },
+      {
+        question: "¿Qué etiqueta se utiliza para definir un grupo de encabezados?",
+        answers: [
+          { text: "<hgroup>", correct: true },
+          { text: "<header>", correct: false },
+          { text: "<head>", correct: false },
+          { text: "<group>", correct: false }
+        ]
+      },
+      {
+        question: "¿Cuál etiqueta se utiliza para contenido que puede estar relacionado, pero no es el contenido principal?",
+        answers: [
+          { text: "<aside>", correct: true },
+          { text: "<section>", correct: false },
+          { text: "<main>", correct: false },
+          { text: "<div>", correct: false }
+        ]
+      },
+      {
+        question: "¿Qué etiqueta agrupa elementos como título y subtítulo?",
+        answers: [
+          { text: "<header>", correct: true },
+          { text: "<title>", correct: false },
+          { text: "<head>", correct: false },
+          { text: "<section>", correct: false }
+        ]
+      },
+      {
+        question: "¿Qué etiqueta se utiliza para resaltar contenido citado o fuente externa?",
+        answers: [
+          { text: "<blockquote>", correct: true },
+          { text: "<q>", correct: false },
+          { text: "<cite>", correct: false },
+          { text: "<span>", correct: false }
+        ]
+      },
+      {
+        question: "¿Qué etiqueta semántica usarías para un formulario?",
+        answers: [
+          { text: "<form>", correct: true },
+          { text: "<input>", correct: false },
+          { text: "<fieldset>", correct: false },
+          { text: "<label>", correct: false }
+        ]
+      },
+      {
+        question: "¿Qué etiqueta se utiliza para insertar imágenes con descripción?",
+        answers: [
+          { text: "<figure>", correct: true },
+          { text: "<img>", correct: false },
+          { text: "<picture>", correct: false },
+          { text: "<figcaption>", correct: false }
+        ]
+      }
+    ];
+
+    const shuffledQuestions = questions.sort(() => Math.random() - 0.5);
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById('question');
+    const answersEl = document.getElementById('answers');
+    const feedbackEl = document.getElementById('feedback');
+    const nextBtn = document.getElementById('next-btn');
+    const finalScoreEl = document.getElementById('final-score');
+    const levelEl = document.getElementById('level');
+
+    function showQuestion() {
+      const currentQuestion = shuffledQuestions[currentQuestionIndex];
+      questionEl.textContent = currentQuestion.question;
+      answersEl.innerHTML = '';
+      feedbackEl.textContent = '';
+      nextBtn.style.display = 'none';
+
+      const shuffledAnswers = currentQuestion.answers.sort(() => Math.random() - 0.5);
+      shuffledAnswers.forEach(answer => {
+        const button = document.createElement('button');
+        button.textContent = answer.text;
+        button.onclick = () => selectAnswer(answer, currentQuestion);
+        answersEl.appendChild(button);
+      });
+    }
+
+    function selectAnswer(selectedAnswer, currentQuestion) {
+      const correctAnswer = currentQuestion.answers.find(a => a.correct);
+      if (selectedAnswer.correct) {
+        feedbackEl.textContent = "✅ ¡Correcto! +10 puntos";
+        feedbackEl.style.color = "#00ff99";
+        score += 10;
+      } else {
+        feedbackEl.innerHTML = `❌ Incorrecto. La respuesta correcta era: <strong>${correctAnswer.text}</strong>`;
+        feedbackEl.style.color = "#ff3b3b";
+      }
+
+      Array.from(answersEl.children).forEach(button => {
+        button.disabled = true;
+      });
+
+      nextBtn.style.display = 'inline-block';
+    }
+
+    nextBtn.addEventListener('click', () => {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < shuffledQuestions.length) {
+        showQuestion();
+      } else {
+        showFinalMessage();
+      }
+    });
+
+    function getLevel(score) {
+      if (score <= 20) return "🧍‍♂️ Humano";
+      if (score <= 50) return "👶 Aprendiz";
+      if (score <= 80) return "🧑‍🎓 Alumno destacado";
+      if (score <= 100) return "🧙 Maestro";
+      if (score <= 120) return "🐉 Maestro legendario";
+      return "👑 Dios del desarrollo";
+    }
+
+    function showFinalMessage() {
+      questionEl.textContent = "🏁 ¡Has completado el quiz!";
+      answersEl.innerHTML = '';
+      feedbackEl.textContent = '';
+      finalScoreEl.textContent = `Puntaje final: ${score} / 120`;
+      levelEl.textContent = `Nivel alcanzado: ${getLevel(score)}`;
+      nextBtn.style.display = 'none';
+    }
+
+    // Iniciar juego
+    showQuestion();
+  </script>
+</body>
+</html>
